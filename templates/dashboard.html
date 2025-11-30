@@ -1,0 +1,105 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="p-6 pb-24">
+    <header class="flex justify-between items-center mb-8">
+        <div>
+            <h1 class="text-2xl font-bold text-slate-900">مرحباً، {{ user.username }} 👋</h1>
+            <p class="text-slate-500 text-sm">ماذا تريد أن تطلب اليوم؟</p>
+        </div>
+        <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 font-bold">
+            {{ user.username|make_list|first|upper }}
+        </div>
+    </header>
+
+    <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+        <!-- Electricity -->
+        <a href="{% url 'service_detail' 'electricity' %}" class="group relative overflow-hidden bg-yellow-50 rounded-3xl p-6 transition-all hover:shadow-lg hover:-translate-y-1 aspect-[4/5] flex flex-col items-center justify-center text-center">
+            <div class="relative z-10 flex flex-col items-center gap-4">
+                <div class="w-16 h-16 bg-white text-yellow-500 rounded-2xl flex items-center justify-center shadow-sm group-hover:scale-110 transition-transform duration-300">
+                    <i data-lucide="zap" class="w-8 h-8"></i>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold text-slate-800 mb-1">كهرباء</h3>
+                    <p class="text-xs text-slate-600 font-medium">توصيل وخدمات</p>
+                </div>
+            </div>
+            <div class="absolute -right-8 -bottom-8 w-32 h-32 bg-yellow-100/50 rounded-full group-hover:scale-150 transition-transform duration-500"></div>
+            <div class="absolute top-0 right-0 p-4 opacity-0 group-hover:opacity-100 transition-opacity">
+                <div class="bg-white/50 p-1.5 rounded-full">
+                    <i data-lucide="arrow-up-left" class="w-4 h-4 text-yellow-600"></i>
+                </div>
+            </div>
+        </a>
+
+        <!-- Water -->
+        <a href="{% url 'service_detail' 'water' %}" class="group relative overflow-hidden bg-cyan-50 rounded-3xl p-6 transition-all hover:shadow-lg hover:-translate-y-1 aspect-[4/5] flex flex-col items-center justify-center text-center">
+            <div class="relative z-10 flex flex-col items-center gap-4">
+                <div class="w-16 h-16 bg-white text-cyan-500 rounded-2xl flex items-center justify-center shadow-sm group-hover:scale-110 transition-transform duration-300">
+                    <i data-lucide="droplets" class="w-8 h-8"></i>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold text-slate-800 mb-1">ماء</h3>
+                    <p class="text-xs text-slate-600 font-medium">توصيل صهاريج</p>
+                </div>
+            </div>
+            <div class="absolute -right-8 -bottom-8 w-32 h-32 bg-cyan-100/50 rounded-full group-hover:scale-150 transition-transform duration-500"></div>
+            <div class="absolute top-0 right-0 p-4 opacity-0 group-hover:opacity-100 transition-opacity">
+                <div class="bg-white/50 p-1.5 rounded-full">
+                    <i data-lucide="arrow-up-left" class="w-4 h-4 text-cyan-600"></i>
+                </div>
+            </div>
+        </a>
+
+        <!-- Gas -->
+        <a href="{% url 'service_detail' 'gas' %}" class="group relative overflow-hidden bg-orange-50 rounded-3xl p-6 transition-all hover:shadow-lg hover:-translate-y-1 aspect-[4/5] flex flex-col items-center justify-center text-center">
+            <div class="relative z-10 flex flex-col items-center gap-4">
+                <div class="w-16 h-16 bg-white text-orange-500 rounded-2xl flex items-center justify-center shadow-sm group-hover:scale-110 transition-transform duration-300">
+                    <i data-lucide="flame" class="w-8 h-8"></i>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold text-slate-800 mb-1">غاز</h3>
+                    <p class="text-xs text-slate-600 font-medium">توصيل اسطوانات</p>
+                </div>
+            </div>
+            <div class="absolute -right-8 -bottom-8 w-32 h-32 bg-orange-100/50 rounded-full group-hover:scale-150 transition-transform duration-500"></div>
+            <div class="absolute top-0 right-0 p-4 opacity-0 group-hover:opacity-100 transition-opacity">
+                <div class="bg-white/50 p-1.5 rounded-full">
+                    <i data-lucide="arrow-up-left" class="w-4 h-4 text-orange-600"></i>
+                </div>
+            </div>
+        </a>
+    </div>
+
+    <div class="mt-8">
+        <div class="flex justify-between items-center mb-4">
+            <h2 class="text-lg font-bold text-slate-900">آخر الطلبات</h2>
+            <a href="{% url 'orders' %}" class="text-sm text-blue-600 font-medium">عرض الكل</a>
+        </div>
+        
+        <!-- Quick Order Preview (Static for now, dynamic in implementation) -->
+        {% if user.orders.exists %}
+            {% with order=user.orders.first %}
+            <div class="bg-white border border-slate-100 rounded-xl p-4 shadow-sm flex justify-between items-center">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-slate-100 rounded-lg flex items-center justify-center text-slate-500">
+                        <i data-lucide="package" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <p class="font-bold text-sm text-slate-800">{{ order.service.name }}</p>
+                        <p class="text-xs text-slate-500">{{ order.created_at|date:"Y-m-d" }}</p>
+                    </div>
+                </div>
+                <span class="px-2 py-1 bg-blue-50 text-blue-600 text-xs font-bold rounded-md">
+                    {{ order.get_status_display }}
+                </span>
+            </div>
+            {% endwith %}
+        {% else %}
+            <div class="text-center py-8 text-slate-400 bg-slate-50 rounded-xl border border-dashed border-slate-200">
+                <p>لا توجد طلبات سابقة</p>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

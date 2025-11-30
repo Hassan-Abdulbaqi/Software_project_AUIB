@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Khadamati - UML Diagrams</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8fafc;
+            color: #334155;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        h1 {
+            color: #1e293b;
+            font-size: 2.5rem;
+            margin: 0;
+        }
+        .btn {
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            border-radius: 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+        .btn:active {
+            transform: translateY(0);
+        }
+        .btn svg {
+            width: 18px;
+            height: 18px;
+        }
+        .download-pdf-btn {
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            box-shadow: 0 4px 14px rgba(37, 99, 235, 0.4);
+        }
+        .download-pdf-btn:hover {
+            box-shadow: 0 6px 20px rgba(37, 99, 235, 0.5);
+        }
+        .download-img-btn {
+            background: linear-gradient(135deg, #10b981, #059669);
+            box-shadow: 0 4px 14px rgba(16, 185, 129, 0.4);
+            padding: 8px 16px;
+            font-size: 0.8rem;
+        }
+        .download-img-btn:hover {
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.5);
+        }
+        .diagram-section {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 40px;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        }
+        .diagram-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 10px;
+        }
+        h2 {
+            color: #2563eb;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 10px;
+            margin-top: 0;
+            flex: 1;
+        }
+        .description {
+            color: #64748b;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+        .mermaid {
+            display: flex;
+            justify-content: center;
+            background-color: #f8fafc;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+        }
+        @media print {
+            .btn, .download-img-btn {
+                display: none !important;
+            }
+            .diagram-section {
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="content">
+        <div class="header">
+            <h1>Khadamati - UML Diagrams</h1>
+            <button class="btn download-pdf-btn" onclick="downloadPDF()">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                </svg>
+                Download All as PDF
+            </button>
+        </div>
+
+        <!-- Use Case Diagram -->
+        <div class="diagram-section" id="usecase-section">
+            <div class="diagram-header">
+                <h2>1. UML Use Case Diagram</h2>
+                <button class="btn download-img-btn" onclick="downloadImage('usecase-diagram', 'UseCase_Diagram')">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                    </svg>
+                    Download PNG
+                </button>
+            </div>
+            <p class="description">Illustrates the interactions between the primary actors (Customer, Admin) and the system features.</p>
+            <div class="mermaid" id="usecase-diagram">
+                flowchart LR
+                    subgraph Actors
+                        Customer(("👤 Customer"))
+                        Admin(("👔 Admin/Staff"))
+                    end
+
+                    subgraph System["Khadamati System"]
+                        UC1["Register/Login"]
+                        UC2["View Service Catalog"]
+                        UC3["Place Order"]
+                        UC4["Pin Location on Map"]
+                        UC5["Track Order Status"]
+                        UC6["View Order History"]
+                        UC7["Manage Orders"]
+                        UC8["View Revenue Stats"]
+                        UC9["Update Order Status"]
+                    end
+
+                    Customer --> UC1
+                    Customer --> UC2
+                    Customer --> UC3
+                    Customer --> UC6
+                    UC3 -.->|includes| UC4
+                    UC6 -.->|includes| UC5
+
+                    Admin --> UC1
+                    Admin --> UC7
+                    Admin --> UC8
+                    UC7 -.->|includes| UC9
+            </div>
+        </div>
+
+        <!-- Sequence Diagram -->
+        <div class="diagram-section" id="sequence-section">
+            <div class="diagram-header">
+                <h2>2. UML Sequence Diagram</h2>
+                <button class="btn download-img-btn" onclick="downloadImage('sequence-diagram', 'Sequence_Diagram')">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                    </svg>
+                    Download PNG
+                </button>
+            </div>
+            <p class="description">Depicts the chronological sequence of interactions during the "Place Order" process.</p>
+            <div class="mermaid" id="sequence-diagram">
+                sequenceDiagram
+                    autonumber
+                    actor Customer
+                    participant UI as Web Interface
+                    participant View as Django View
+                    participant Model as Database
+                    participant Map as Map Service
+
+                    Customer->>UI: Selects Service (e.g., Electricity)
+                    UI->>View: GET /service/electricity/
+                    View-->>UI: Returns Service Detail Page
+
+                    Customer->>UI: Enters Amount (50 kW) & Clicks Next
+                    UI->>View: POST /service/electricity/ (Amount=50)
+                    View->>Model: Calculate Cost (50 * 200)
+                    View->>Model: Create Order (Status: Pending)
+                    Model-->>View: Order Created (ID: 101)
+                    View-->>UI: Redirect to Location Page
+
+                    Customer->>UI: Drags Pin on Map
+                    UI->>Map: Get Coordinates (Lat, Long)
+                    Map-->>UI: Return Coordinates & Address
+                    Customer->>UI: Confirms Location
+                    UI->>View: POST /order/101/location/
+                    View->>Model: Update Order Location
+                    View-->>UI: Redirect to Checkout
+
+                    Customer->>UI: Selects Payment & Confirms
+                    UI->>View: POST /order/101/checkout/
+                    View->>Model: Update Order (Status: Processing)
+                    View-->>UI: Redirect to Order History
+            </div>
+        </div>
+
+        <!-- Class Diagram -->
+        <div class="diagram-section" id="class-section">
+            <div class="diagram-header">
+                <h2>3. UML Class Diagram</h2>
+                <button class="btn download-img-btn" onclick="downloadImage('class-diagram', 'Class_Diagram')">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                    </svg>
+                    Download PNG
+                </button>
+            </div>
+            <p class="description">Shows the static structure of the system, including classes, attributes, and relationships.</p>
+            <div class="mermaid" id="class-diagram">
+                classDiagram
+                    class User {
+                        +String username
+                        +String mobile
+                        +String full_name
+                        +String password
+                        +String email
+                        +login()
+                        +logout()
+                        +register()
+                    }
+
+                    class Service {
+                        +String name
+                        +Decimal unit_price
+                        +String unit_name
+                        +get_display_name()
+                    }
+
+                    class Order {
+                        +Integer id
+                        +Decimal amount
+                        +String location
+                        +Float latitude
+                        +Float longitude
+                        +Decimal total_cost
+                        +Decimal delivery_cost
+                        +Decimal final_total
+                        +String status
+                        +String payment_method
+                        +DateTime created_at
+                        +calculate_total()
+                        +update_status()
+                    }
+
+                    User "1" -- "*" Order : places
+                    Service "1" -- "*" Order : contains
+                    
+                    note for Order "Status: Pending, Processing, Delivering, Completed"
+            </div>
+        </div>
+    </div>
+
+    <script>
+        mermaid.initialize({ startOnLoad: true, theme: 'default' });
+
+        function downloadPDF() {
+            const element = document.getElementById('content');
+            const buttons = document.querySelectorAll('.btn');
+            
+            // Hide buttons during PDF generation
+            buttons.forEach(btn => btn.style.display = 'none');
+            
+            const opt = {
+                margin: 10,
+                filename: 'Khadamati_UML_Diagrams.pdf',
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2, useCORS: true, logging: false },
+                jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+                pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
+            };
+
+            html2pdf().set(opt).from(element).save().then(() => {
+                // Show buttons again after PDF is generated
+                buttons.forEach(btn => btn.style.display = 'flex');
+            });
+        }
+
+        function downloadImage(elementId, filename) {
+            const element = document.getElementById(elementId);
+            
+            html2canvas(element, {
+                backgroundColor: '#f8fafc',
+                scale: 3,
+                useCORS: true,
+                logging: false
+            }).then(canvas => {
+                const link = document.createElement('a');
+                link.download = filename + '.png';
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+            });
+        }
+    </script>
+</body>
+</html>
